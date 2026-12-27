@@ -10,5 +10,6 @@
     nixd
     fd
     ripgrep
+    shfmt
   ];
 }
