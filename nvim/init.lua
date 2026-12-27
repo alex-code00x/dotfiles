@@ -237,6 +237,7 @@ vim.lsp.enable({
 	"emmet_language_server",
 	"biome",
 	"nixd",
+	"zls",
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
