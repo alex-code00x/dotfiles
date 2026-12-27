@@ -8,5 +8,7 @@
     lua-language-server
     curl
     nixd
+    fd
+    ripgrep
   ];
 }

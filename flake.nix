@@ -8,11 +8,11 @@
   outputs = inputs: {
     nixosConfigurations.nixos-pc = inputs.nixpkgs.lib.nixosSystem {
       modules = [
-        ./configuration.nix
-        ./hyprland.nix
-        ./global.nix
-        ./neovim.nix
-        ./hardware-configuration.nix
+        ./nixos/configuration.nix
+        ./nixos/hyprland.nix
+        ./nixos/global.nix
+        ./nixos/neovim.nix
+        ./nixos/hardware-configuration.nix
       ];
     };
   };
