@@ -13,6 +13,8 @@
     imv
     mpv
     kdePackages.ffmpegthumbs # Men
+    grim
+    slurp
   ];
 
   xdg.portal = {
