@@ -25,6 +25,7 @@
   ];
 
   networking.hostName = "nixos-pc"; # Define your hostname.
+  networking.enableIPv6 = false;
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
