@@ -12,6 +12,7 @@
         ./nixos/hyprland.nix
         ./nixos/global.nix
         ./nixos/neovim.nix
+        ./nixos/distrobox.nix
         ./nixos/hardware-configuration.nix
       ];
     };
