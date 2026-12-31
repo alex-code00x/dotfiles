@@ -11,5 +11,6 @@
     fd
     ripgrep
     shfmt
+    codex
   ];
 }
