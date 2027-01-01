@@ -1,4 +1,8 @@
-Copy-Item -Path "config\nvim" -Destination "$env:LOCALAPPDATA\" -Recurse -Force -Verbose
-# File
+New-Item -ItemType Directory -Force -Path "$env:LOCALAPPDATA\nvim" | Out-Null
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.codex" | Out-Null
+
+Copy-Item -Path "nvim\*" -Destination "$env:LOCALAPPDATA\nvim" -Recurse -Force -Verbose
+Copy-Item -Path "codex\*" -Destination "$env:USERPROFILE\.codex" -Recurse -Force -Verbose
+
 Write-Output "=======================File======================"
-Copy-Item -Path "config\gitconfig" -Destination "$env:USERPROFILE\.gitconfig" -Force -Verbose
+Copy-Item -Path "gitconfig" -Destination "$env:USERPROFILE\.gitconfig" -Force -Verbose
