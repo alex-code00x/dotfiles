@@ -41,19 +41,45 @@ vim.pack.add({
 	"https://github.com/stevearc/oil.nvim",
 })
 
+local function format_bytes(bytes)
+	local units = { "B", "K", "M", "G", "T", "P" }
+	local i = 1
+	while bytes >= 1024 and i < #units do
+		bytes = bytes / 1024
+		i = i + 1
+	end
+	if i == 1 then
+		return string.format("%d%s", bytes, units[i])
+	end
+	return string.format("%.1f%s", bytes, units[i])
+end
+
 _G.oil_dired_header = function()
 	local dir = require("oil").get_current_dir()
 	if not dir then
 		return ""
 	end
 
-	local handle = io.popen("df -h " .. vim.fn.shellescape(dir) .. " 2>/dev/null | awk 'NR==2 {print $3, $4}'")
 	local disk_info = ""
-	if handle then
-		local used, avail = handle:read("*a"):match("(%S+)%s+(%S+)")
-		handle:close()
-		if used and avail then
-			disk_info = string.format("  used %s available %s", used, avail)
+
+	if vim.fn.has("win32") == 1 then
+		local clean_dir = dir:gsub("^oil://", "")
+		local uv = vim.uv or vim.loop
+		local stat = uv.fs_statfs(clean_dir)
+		if stat then
+			local total = stat.blocks * stat.bsize
+			local avail = stat.bavail * stat.bsize
+			local used = total - avail
+			disk_info = string.format("  used %s available %s", format_bytes(used), format_bytes(avail))
+		end
+	else
+		local handle = io.popen("df -h " .. vim.fn.shellescape(dir) .. " 2>/dev/null | awk 'NR==2 {print $3, $4}'")
+		if handle then
+			local used, avail = handle:read("*a"):match("(%S+)%s+(%S+)")
+			handle:close()
+			if used and avail then
+				disk_info = string.format("  used %s available %s", used, avail)
+			end
 		end
 	end
 
