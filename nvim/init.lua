@@ -104,6 +104,7 @@ require("lazy").setup({
 	-- Blink Pairs
 	{
 		"saghen/blink.pairs",
+		event = "InsertEnter",
 		dependencies = { "saghen/blink.lib" },
 		version = "*",
 		build = function()
@@ -115,6 +116,7 @@ require("lazy").setup({
 	-- Blink Cmp (v1)
 	{
 		"saghen/blink.cmp",
+		event = "InsertEnter",
 		version = "1.*",
 		opts = {
 			keymap = { preset = "default" },
@@ -181,11 +183,9 @@ require("lazy").setup({
 		},
 	},
 
-	-- Snacks
+	-- Snacks (Lazy-loaded via picker keys)
 	{
 		"folke/snacks.nvim",
-		priority = 1000,
-		lazy = false,
 		keys = {
 			{
 				"<leader>ff",
@@ -212,6 +212,7 @@ require("lazy").setup({
 	-- Fidget
 	{
 		"j-hui/fidget.nvim",
+		event = "VeryLazy",
 		opts = {
 			progress = {
 				display = {
@@ -233,8 +234,7 @@ require("lazy").setup({
 	-- Tiny Inline Diagnostic
 	{
 		"rachartier/tiny-inline-diagnostic.nvim",
-		event = "VeryLazy",
-		priority = 1000,
+		event = "LspAttach",
 		config = function()
 			require("tiny-inline-diagnostic").setup()
 			vim.diagnostic.config({ virtual_text = false })
@@ -244,6 +244,7 @@ require("lazy").setup({
 	-- LSP Config
 	{
 		"neovim/nvim-lspconfig",
+		event = { "BufReadPost", "BufNewFile" },
 		dependencies = { "saghen/blink.cmp" },
 		config = function()
 			vim.lsp.config("*", {
@@ -335,10 +336,9 @@ require("lazy").setup({
 		},
 	},
 
-	-- Flash
+	-- Flash (Lazy-loaded via keys)
 	{
 		"folke/flash.nvim",
-		event = "VeryLazy",
 		opts = {},
 		keys = {
 			{

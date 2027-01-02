@@ -6,5 +6,8 @@
     stylua
     lua-language-server
     shfmt
+    fd
+    ripgrep
+    wl-clipboard-rs
   ];
 }
